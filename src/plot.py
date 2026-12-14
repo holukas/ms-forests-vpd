@@ -196,7 +196,7 @@ def draw_panel(ax, df, title, fixed_ylim, show_stage_labels, vars, palette, stag
     x_centers_shifted_right = np.array(x_centers) + bar_width / 2.5
     alpha_ribbon = 0.35
 
-    fs_val = fontsize if not is_small else 10
+    fs_val = fontsize
     fs_label = fontsize * 1.2 if not is_small else fontsize * 1.2
     fs_tick = fontsize if not is_small else fontsize
 
@@ -312,7 +312,8 @@ def draw_panel(ax, df, title, fixed_ylim, show_stage_labels, vars, palette, stag
             y_scen_label_small = fixed_ylim[1] - (y_range_small * 0.01)
             y_n_label_small = y_scen_label_small - (y_range_small * 0.03)
             current_n_small = net_counts[-1] if len(net_counts) > 0 else 0
-            txt = f"n={current_n_small}" if i == 0 else f"{current_n_small}"
+            # Counts only: an "n=" prefix on the first count runs into the second one.
+            txt = f"{current_n_small}"
             ax.text(cx, y_n_label_small, f"{txt}",
                     ha='center', va='top', fontsize=fs_tick, color='black')
 
@@ -385,7 +386,11 @@ def draw_panel(ax, df, title, fixed_ylim, show_stage_labels, vars, palette, stag
                 text_color = ('white' if level == 3 else
                               mcolors.to_hex(0.55 * np.array(mcolors.to_rgb(color))))
                 ax.text((x0 + x1) / 2, box_y + (box_height / 2), label,
-                        ha='center', va='center_baseline', fontsize=11, fontweight='bold',
+                        ha='center', va='center_baseline',
+                        # A box of one stage is too narrow for a long label such as
+                        # "extremely dry" at 11 pt. Short labels ("normal") keep 11 pt.
+                        fontsize=11 if (last > first or len(label) <= 8) else 10.5,
+                        fontweight='bold',
                         color=text_color, zorder=100, clip_on=False)
 
     # Draw ribbons
