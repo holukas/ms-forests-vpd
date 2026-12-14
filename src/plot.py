@@ -195,6 +195,10 @@ def draw_panel(ax, df, title, fixed_ylim, show_stage_labels, vars, palette, stag
     x_centers_shifted_left = np.array(x_centers) - bar_width / 3
     x_centers_shifted_right = np.array(x_centers) + bar_width / 2.5
     alpha_ribbon = 0.35
+    # Bar segments below this height (σ) get no value label: the label is taller than the
+    # segment and is cut by the zero line or covered by the net label. The exact values are
+    # in Supplementary Table 6.
+    min_labeled = 0.04
 
     fs_val = fontsize
     fs_label = fontsize * 1.2 if not is_small else fontsize * 1.2
@@ -248,7 +252,7 @@ def draw_panel(ax, df, title, fixed_ylim, show_stage_labels, vars, palette, stag
             ax.bar(cx, val, width=bar_width, bottom=bottom, color=palette[var],
                    edgecolor='white', linewidth=0.5, zorder=10)
 
-            if (abs(val) >= 0.02) and not is_small:
+            if (abs(val) >= min_labeled) and not is_small:
                 ax.text(x_centers_shifted_right[i], bottom + val / 2, f"+{val:.2f}", ha='right', va='center',
                         fontsize=fs_val - 1, color='white', fontweight='bold',
                         path_effects=[pe.withStroke(linewidth=1.2, foreground=palette[var])], zorder=20)
@@ -275,7 +279,7 @@ def draw_panel(ax, df, title, fixed_ylim, show_stage_labels, vars, palette, stag
             ax.bar(cx, abs(val), width=bar_width, bottom=bottom, color=palette[var],
                    edgecolor='white', linewidth=0.5, zorder=10)
 
-            if (abs(val) >= 0.02) and not is_small:
+            if (abs(val) >= min_labeled) and not is_small:
                 div = 3 if abs(val) >= 0.4 else 2  # Displays text below middle of bar, for looong bars
                 ax.text(x_centers_shifted_right[i], bottom + abs(val) / div, f"{val:.2f}", ha='right', va='center',
                         fontsize=fs_val - 1, color='white', fontweight='bold',
