@@ -15,6 +15,9 @@ version: "v4-revised"
 date-released: "2026-12-15"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.25235434"
+    description: "Code of version v4-revised archived in Zenodo"
+  - type: doi
     value: "10.3929/ethz-c-000808957"
     description: "Data deposit in the ETH Research Collection (with the code of version v3-revised)"
 keywords:

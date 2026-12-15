@@ -3,7 +3,8 @@
 Code for the paper *An atmospheric dryness threshold limits daytime net CO<sub>2</sub> uptake in
 forests* by Lukas Hörtnagl and coauthors, submitted to Nature Communications. The outputs
 of the analysis and a snapshot of this code are deposited in the ETH Research Collection:
-<https://doi.org/10.3929/ethz-c-000808957>.
+<https://doi.org/10.3929/ethz-c-000808957>. The code of the final version (v4-revised) is
+archived in Zenodo: <https://doi.org/10.5281/zenodo.25235434>.
 
 The code analyzes the effects of vapor pressure deficit (VPD) and soil water content (SWC)
 on daytime net ecosystem production (NEP) at 208 forest eddy covariance sites. Each site
@@ -186,9 +187,10 @@ diive is installed from PyPI at release 0.91.1.
 Cite the code as:
 
 Hörtnagl, L. (2026). Code for: An atmospheric dryness threshold limits daytime net
-CO<sub>2</sub> uptake in forests (version v4-revised). <https://github.com/holukas/ms-forests-vpd>
+CO<sub>2</sub> uptake in forests (version v4-revised). Zenodo.
+<https://doi.org/10.5281/zenodo.25235434>
 
-The data and code deposit is in the ETH Research Collection:
+The data deposit is in the ETH Research Collection:
 <https://doi.org/10.3929/ethz-c-000808957>. [`CITATION.cff`](CITATION.cff) holds the same
 reference, and GitHub shows it under "Cite this repository". The paper reference will be added
 when the paper is published.
