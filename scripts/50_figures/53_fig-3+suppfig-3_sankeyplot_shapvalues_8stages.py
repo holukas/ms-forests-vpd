@@ -141,14 +141,17 @@ for i, igbp in enumerate(IGBP_CLASSES):
 # Get limits for y-axis scaling, same for all plots
 GRAND_Y_MIN, GRAND_Y_MAX = plot.get_panel_limits(df=stage_stats)
 FIXED_YLIM_MAIN = (GRAND_Y_MIN * 1.03, GRAND_Y_MAX * 1.55)
-FIXED_YLIM_SUB = (GRAND_Y_MIN * 1.05, GRAND_Y_MAX * 1.4)
+# More headroom in the small panels keeps the site counts clear of the first net label.
+FIXED_YLIM_SUB = (GRAND_Y_MIN * 1.05, GRAND_Y_MAX * 1.6)
 
 # ------
 # FIGURE
 # ------
 
 # Figure settings
-gain = 1.3
+# Canvas scale. At 1.07 the 12 pt text prints at about 6.6 pt when the figure is reduced to
+# the 180 mm double-column width (at 1.3 it was below 6 pt).
+gain = 1.07
 fig = plt.figure(figsize=(12 * gain, 9 * gain), dpi=150)
 outer_gs = gridspec.GridSpec(2, 1, height_ratios=[3, 1], width_ratios=[1], hspace=0.05)
 gs_top = gridspec.GridSpecFromSubplotSpec(1, 1, subplot_spec=outer_gs[0])

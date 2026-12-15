@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
 type: software
-title: "ms-forests-vpd: analysis code for atmospheric dryness and forest net CO2 uptake"
+title: "Code for: An atmospheric dryness threshold limits daytime net CO2 uptake in forests"
 authors:
   - family-names: "Hörtnagl"
     given-names: "Lukas"
@@ -11,12 +11,12 @@ repository-code: "https://github.com/holukas/ms-forests-vpd"
 url: "https://holukas.github.io/ms-forests-vpd/"
 license: GPL-3.0-or-later
 # Also shown in the footer of the docs (docs/_quarto.yml): change both together
-version: "v3-revised"
-date-released: "2026-11-18"
+version: "v4-revised"
+date-released: "2026-12-15"
 identifiers:
   - type: doi
     value: "10.3929/ethz-c-000808957"
-    description: "Data and code deposit in the ETH Research Collection"
+    description: "Data deposit in the ETH Research Collection (with the code of version v3-revised)"
 keywords:
   - eddy covariance
   - vapor pressure deficit

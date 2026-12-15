@@ -185,8 +185,8 @@ diive is installed from PyPI at release 0.91.1.
 
 Cite the code as:
 
-Hörtnagl, L. (2026). ms-forests-vpd: analysis code for atmospheric dryness and forest net
-CO<sub>2</sub> uptake (version v3-revised). <https://github.com/holukas/ms-forests-vpd>
+Hörtnagl, L. (2026). Code for: An atmospheric dryness threshold limits daytime net
+CO<sub>2</sub> uptake in forests (version v4-revised). <https://github.com/holukas/ms-forests-vpd>
 
 The data and code deposit is in the ETH Research Collection:
 <https://doi.org/10.3929/ethz-c-000808957>. [`CITATION.cff`](CITATION.cff) holds the same
